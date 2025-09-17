@@ -1,26 +1,62 @@
+/*
+ * Bu dosya, projenizin global stil ayarlarını ve renk değişkenlerini içerir.
+ * Tailwind'in temel stil katmanları (@tailwind) buraya dahil edilir.
+ * Renk değişkenleri, CSS'in vars() fonksiyonu ile Tailwind sınıflarında kullanılmak üzere tanımlanmıştır.
+ */
+
+/* Tailwind'i projenize dahil eder. */
 @import "tailwindcss";
 
+/* Kök element üzerinde açık ve koyu mod için renk değişkenleri tanımlanır. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Genel Renkler */
+  --background: #fdfdfe;          /* Açık Mod Arka Plan Rengi */
+  --foreground: #1e283a;          /* Açık Mod Metin Rengi */
+  --card-background: #ffffff;
+  --card-border: #e0e7ff;
+  
+  /* Temel Renkler */
+  --primary: #5a7dff;             /* Ana Renk - Mavi */
+  --primary-dark: #3b5cd6;        /* Ana Rengin Koyu Tonu */
+  --secondary: #9aa8c6;           /* İkincil Renk - Gri Mavi */
+  --secondary-dark: #7b88a1;      /* İkincil Rengin Koyu Tonu */
+  --accent: #f0c419;              /* Vurgu Rengi - Altın Sarısı */
+  
+  /* Diğer Eleman Renkleri */
+  --text-on-primary: #ffffff;     /* Ana renkli arka plan üzerindeki metin rengi */
+  --button-text-color: #ffffff;   /* Buton metin rengi */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Koyu mod için renk değişkenlerinin üzerine yazılır. */
+.dark {
+  /* Genel Renkler */
+  --background: #141a29;          /* Koyu Mod Arka Plan Rengi */
+  --foreground: #fefefe;          /* Koyu Mod Metin Rengi */
+  --card-background: #1e283a;
+  --card-border: #2c3e50;
+  
+  /* Temel Renkler */
+  --primary: #5a7dff;             /* Koyu Mod Ana Renk (aynı) */
+  --primary-dark: #3b5cd6;
+  --secondary: #9aa8c6;
+  --secondary-dark: #7b88a1;
+  --accent: #f0c419;
+  
+  /* Diğer Eleman Renkleri */
+  --text-on-primary: #ffffff;
+  --button-text-color: #000000;
 }
 
 body {
+  /* CSS değişkenleri ile genel body stilleri */
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
 }
