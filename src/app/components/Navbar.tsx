@@ -81,6 +81,7 @@ const Navbar = () => {
             { name: 'Admin Paneli', href: '/admin/dashboard' },
             { name: 'Müşteri Adına İlan Oluştur', href: '/admin/create-job' },
             { name: 'Tüm İlanları Yönet', href: '/admin/jobs' },
+            { name: 'Kullanıcı işlemleri', href: '/admin/dashboard/usermanagment' },
         ],
         provider: [
             { name: 'Provider Paneli', href: '/provider/dashboard' },
